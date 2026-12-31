@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9DFFE" />
+      <stop offset="52%" stop-color="#DBEAFE" />
+      <stop offset="100%" stop-color="#D1FAE5" />
+    </linearGradient>
+    <linearGradient id="cap" x1="16" y1="16" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2952" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#7C3AED" stroke-opacity="0.18" stroke-width="2" />
+  <!-- Graduation Cap + Bloom Petal Accent -->
+  <path d="M32 16L13 25.5L32 35L51 25.5L32 16Z" fill="url(#cap)" />
+  <path d="M21 31.5V40.5C21 44.2 25.9 47 32 47C38.1 47 43 44.2 43 40.5V31.5L32 37L21 31.5Z" fill="#162044" fill-opacity="0.9" />
+  <path d="M48 27V39" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="48" cy="40.5" r="2.5" fill="#10B981" />
+</svg>
