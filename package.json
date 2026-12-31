@@ -23,6 +23,24 @@
     "format": "prettier --write \"frontend/src/**/*.{js,jsx,css,html}\" \"backend/src/**/*.js\" \"backend/tests/**/*.js\"",
     "format:check": "prettier --check \"frontend/src/**/*.{js,jsx,css,html}\" \"backend/src/**/*.js\" \"backend/tests/**/*.js\""
   },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.12.1",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "mysql2": "^3.12.0",
+    "nodemailer": "^11.4.1",
+    "razorpay": "^2.9.9",
+    "zod": "^3.24.2"
+  },
   "devDependencies": {
     "concurrently": "^9.1.2",
     "prettier": "^3.5.3"
