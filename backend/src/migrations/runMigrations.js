@@ -72,21 +72,23 @@ export async function getMigrationStatus() {
 }
 
 if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, '/')}`) {
-  const command = process.argv[2] || 'up';
-  try {
-    if (command === 'down') {
-      await rollbackLastMigration();
-    } else if (command === 'status') {
-      const status = await getMigrationStatus();
-      console.table(status);
-    } else {
-      await runMigrations();
+  (async () => {
+    const command = process.argv[2] || 'up';
+    try {
+      if (command === 'down') {
+        await rollbackLastMigration();
+      } else if (command === 'status') {
+        const status = await getMigrationStatus();
+        console.table(status);
+      } else {
+        await runMigrations();
+      }
+      await pool.end();
+      process.exit(0);
+    } catch (error) {
+      console.error('[migrate] Failed:', error);
+      await pool.end();
+      process.exit(1);
     }
-    await pool.end();
-    process.exit(0);
-  } catch (error) {
-    console.error('[migrate] Failed:', error);
-    await pool.end();
-    process.exit(1);
-  }
+  })();
 }

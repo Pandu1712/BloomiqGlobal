@@ -323,13 +323,15 @@ export async function seedDatabase() {
 }
 
 if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, '/')}`) {
-  try {
-    await seedDatabase();
-    await pool.end();
-    process.exit(0);
-  } catch (error) {
-    console.error('[seed] Failed:', error);
-    await pool.end();
-    process.exit(1);
-  }
+  (async () => {
+    try {
+      await seedDatabase();
+      await pool.end();
+      process.exit(0);
+    } catch (error) {
+      console.error('[seed] Failed:', error);
+      await pool.end();
+      process.exit(1);
+    }
+  })();
 }
