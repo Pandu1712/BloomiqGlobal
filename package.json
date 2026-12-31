@@ -1,0 +1,29 @@
+{
+  "name": "bloomiq-global",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BloomIQ Global — International Education Consultancy Platform",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0 <25.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n FRONTEND,BACKEND -c cyan,magenta \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "build": "npm run build --prefix frontend",
+    "start": "node backend/src/server.js",
+    "migrate": "npm run migrate --prefix backend",
+    "migrate:down": "npm run migrate:down --prefix backend",
+    "migrate:status": "npm run migrate:status --prefix backend",
+    "seed": "npm run seed --prefix backend",
+    "create-super-admin": "npm run create-super-admin --prefix backend",
+    "test": "npm test --prefix backend && npm test --prefix frontend",
+    "format": "prettier --write \"frontend/src/**/*.{js,jsx,css,html}\" \"backend/src/**/*.js\" \"backend/tests/**/*.js\"",
+    "format:check": "prettier --check \"frontend/src/**/*.{js,jsx,css,html}\" \"backend/src/**/*.js\" \"backend/tests/**/*.js\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.5.3"
+  }
+}
