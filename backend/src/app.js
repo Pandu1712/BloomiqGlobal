@@ -58,7 +58,9 @@ export function createApp() {
 
   const shouldServeClient =
     env.SERVE_CLIENT_DIST === 'true' ||
-    (env.SERVE_CLIENT_DIST !== 'false' && env.NODE_ENV === 'production');
+    (env.SERVE_CLIENT_DIST !== 'false' &&
+      env.NODE_ENV !== 'test' &&
+      fs.existsSync(path.join(frontendDistPath, 'index.html')));
 
   if (shouldServeClient && fs.existsSync(path.join(frontendDistPath, 'index.html'))) {
     app.use(express.static(frontendDistPath, { maxAge: '7d', index: false }));
