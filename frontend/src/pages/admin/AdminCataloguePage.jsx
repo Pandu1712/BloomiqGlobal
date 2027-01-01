@@ -34,9 +34,15 @@ export function AdminCataloguePage({ defaultTab = 'countries' }) {
     retry: false
   });
 
-  const countryForm = useForm();
-  const universityForm = useForm();
-  const courseForm = useForm();
+  const countryForm = useForm({
+    defaultValues: { is_active: true, is_featured: true }
+  });
+  const universityForm = useForm({
+    defaultValues: { is_active: true, is_featured: true }
+  });
+  const courseForm = useForm({
+    defaultValues: { is_active: true, duration_months: 12 }
+  });
 
   const createCountryMutation = useMutation({
     mutationFn: adminCatalogueApi.createCountry,
@@ -123,28 +129,39 @@ export function AdminCataloguePage({ defaultTab = 'countries' }) {
           <Card tone="lavender" className="lg:col-span-5">
             <h2 className="font-display text-base font-bold text-navy mb-4">Add Country</h2>
             <form
-              onSubmit={countryForm.handleSubmit((v) => createCountryMutation.mutate(v))}
+              onSubmit={countryForm.handleSubmit((v) =>
+                createCountryMutation.mutate({
+                  ...v,
+                  slug: String(v.slug || '').trim().toLowerCase().replace(/\s+/g, '-'),
+                  iso_code: String(v.iso_code || '').trim().toUpperCase(),
+                  currency_code: String(v.currency_code || '').trim().toUpperCase(),
+                  is_active: Boolean(v.is_active),
+                  is_featured: Boolean(v.is_featured)
+                })
+              )}
               className="space-y-3"
             >
               <FormField label="Country Name" required>
-                <Input {...countryForm.register('name', { required: true })} />
+                <Input placeholder="United States of America" {...countryForm.register('name', { required: true })} />
               </FormField>
               <div className="grid grid-cols-3 gap-2">
                 <FormField label="Slug" required>
                   <Input
-                    placeholder="united-kingdom"
+                    placeholder="united-states"
                     {...countryForm.register('slug', { required: true })}
                   />
                 </FormField>
                 <FormField label="ISO (2)" required>
                   <Input
-                    placeholder="GB"
+                    placeholder="US"
+                    maxLength={2}
                     {...countryForm.register('iso_code', { required: true })}
                   />
                 </FormField>
-                <FormField label="Currency" required>
+                <FormField label="Currency (3)" required>
                   <Input
-                    placeholder="GBP"
+                    placeholder="USD"
+                    maxLength={3}
                     {...countryForm.register('currency_code', { required: true })}
                   />
                 </FormField>
@@ -158,6 +175,24 @@ export function AdminCataloguePage({ defaultTab = 'countries' }) {
               <FormField label="Summary">
                 <Textarea rows={2} {...countryForm.register('summary')} />
               </FormField>
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-navy cursor-pointer">
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 rounded border-navy/20 text-purple-accent"
+                    {...countryForm.register('is_active')}
+                  />
+                  <span>Published</span>
+                </label>
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-navy cursor-pointer">
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 rounded border-navy/20 text-purple-accent"
+                    {...countryForm.register('is_featured')}
+                  />
+                  <span>Featured on Home</span>
+                </label>
+              </div>
               <Button
                 type="submit"
                 variant="primary"
@@ -187,6 +222,7 @@ export function AdminCataloguePage({ defaultTab = 'countries' }) {
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
+                    {c.is_featured && <Badge tone="lavender">Featured</Badge>}
                     <Badge tone={c.is_active ? 'mint' : 'peach'}>
                       {c.is_active ? 'Published' : 'Draft'}
                     </Badge>
@@ -216,7 +252,14 @@ export function AdminCataloguePage({ defaultTab = 'countries' }) {
           <Card tone="lavender" className="lg:col-span-5">
             <h2 className="font-display text-base font-bold text-navy mb-4">Add University</h2>
             <form
-              onSubmit={universityForm.handleSubmit((v) => createUniversityMutation.mutate(v))}
+              onSubmit={universityForm.handleSubmit((v) =>
+                createUniversityMutation.mutate({
+                  ...v,
+                  slug: String(v.slug || '').trim().toLowerCase().replace(/\s+/g, '-'),
+                  is_active: Boolean(v.is_active),
+                  is_featured: Boolean(v.is_featured)
+                })
+              )}
               className="space-y-3"
             >
               <FormField label="Country" required>
@@ -249,6 +292,24 @@ export function AdminCataloguePage({ defaultTab = 'countries' }) {
                   {...universityForm.register('information_source')}
                 />
               </FormField>
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-navy cursor-pointer">
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 rounded border-navy/20 text-purple-accent"
+                    {...universityForm.register('is_active')}
+                  />
+                  <span>Published</span>
+                </label>
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-navy cursor-pointer">
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 rounded border-navy/20 text-purple-accent"
+                    {...universityForm.register('is_featured')}
+                  />
+                  <span>Featured on Home</span>
+                </label>
+              </div>
               <Button
                 type="submit"
                 variant="primary"
@@ -303,7 +364,14 @@ export function AdminCataloguePage({ defaultTab = 'countries' }) {
           <Card tone="lavender" className="lg:col-span-5">
             <h2 className="font-display text-base font-bold text-navy mb-4">Add Course</h2>
             <form
-              onSubmit={courseForm.handleSubmit((v) => createCourseMutation.mutate(v))}
+              onSubmit={courseForm.handleSubmit((v) =>
+                createCourseMutation.mutate({
+                  ...v,
+                  slug: String(v.slug || '').trim().toLowerCase().replace(/\s+/g, '-'),
+                  tuition_fee_currency: String(v.tuition_fee_currency || '').trim().toUpperCase(),
+                  is_active: Boolean(v.is_active)
+                })
+              )}
               className="space-y-3"
             >
               <FormField label="University" required>
@@ -359,10 +427,19 @@ export function AdminCataloguePage({ defaultTab = 'countries' }) {
               </div>
               <FormField label="Currency (3)" required>
                 <Input
-                  placeholder="GBP"
+                  placeholder="USD"
+                  maxLength={3}
                   {...courseForm.register('tuition_fee_currency', { required: true })}
                 />
               </FormField>
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-navy cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 rounded border-navy/20 text-purple-accent"
+                  {...courseForm.register('is_active')}
+                />
+                <span>Published</span>
+              </label>
               <Button
                 type="submit"
                 variant="primary"

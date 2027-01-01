@@ -113,6 +113,9 @@ const AdminServicesPage = lazy(() =>
 const AdminStaffPage = lazy(() =>
   import('../pages/admin/AdminStaffPage').then((m) => ({ default: m.AdminStaffPage }))
 );
+const AdminSettingsPage = lazy(() =>
+  import('../pages/admin/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage }))
+);
 const AdminPaymentsPage = lazy(() =>
   import('../pages/admin/AdminPaymentsPage').then((m) => ({ default: m.AdminPaymentsPage }))
 );
@@ -319,16 +322,7 @@ export function AppRoutes() {
               />
             }
           />
-          <Route
-            path="settings"
-            element={
-              <AdminResourcePage
-                title="Admin Settings"
-                description="Platform runtime configuration."
-                resourceKey="settings"
-              />
-            }
-          />
+          <Route path="settings" element={<AdminSettingsPage />} />
           <Route
             path="audit-logs"
             element={

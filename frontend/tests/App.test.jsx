@@ -21,7 +21,10 @@ describe('BloomIQ Global Public Website Baseline', () => {
     render(<App />);
     expect(screen.getAllByText(/BloomIQ Global/i).length).toBeGreaterThan(0);
     expect(
-      screen.getByText(/Your global degree, planned with clarity and care/i)
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /Your global degree, planned with clarity and care/i
+      })
     ).toBeInTheDocument();
 
     await waitFor(() => {

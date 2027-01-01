@@ -1,22 +1,27 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { useNavigate, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import {
+  ArrowRight,
   Search,
   Award,
+  Calendar,
   CheckCircle2,
   Compass,
   FileCheck2,
   GraduationCap,
   HeartHandshake,
   Instagram,
+  MapPin,
   MessageCircle,
   PlaneTakeoff,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  Users
 } from 'lucide-react';
 import { HeroSection } from '../components/common/HeroSection';
 import { SeoHead } from '../components/common/SeoHead';
@@ -88,6 +93,38 @@ const newsletterSchema = z.object({
   email: z.string().trim().email('Enter a valid email address')
 });
 
+function SectionHeader({ eyebrow, title, subtitle, linkTo, linkLabel }) {
+  return (
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div className="flex items-start gap-3.5">
+        <span
+          aria-hidden="true"
+          className="mt-1 h-10 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#8B5CF6] to-[#6D28D9]"
+        />
+        <div>
+          {eyebrow && (
+            <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C3AED]">
+              {eyebrow}
+            </span>
+          )}
+          <h2 className="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-navy sm:text-[28px]">
+            {title}
+          </h2>
+          {subtitle && <p className="mt-1 text-sm text-navy-muted">{subtitle}</p>}
+        </div>
+      </div>
+      {linkTo && linkLabel && (
+        <Link
+          to={linkTo}
+          className="inline-flex items-center gap-1 rounded-full border border-[#DDD6FE] bg-[#FAF8FF] px-4 py-1.5 text-xs font-semibold text-[#6D28D9] transition-colors hover:bg-[#F3EEFF]"
+        >
+          {linkLabel} &rarr;
+        </Link>
+      )}
+    </div>
+  );
+}
+
 export function HomePage() {
   const navigate = useNavigate();
   const addToast = useAppStore((s) => s.addToast);
@@ -126,6 +163,11 @@ export function HomePage() {
   const testimonials = homeData?.testimonials || [];
   const scholarships = homeData?.scholarships || [];
   const settings = homeData?.settings || {};
+  const showPopularDestinations = settings['home.show_popular_destinations'] !== 'false';
+  const showFeaturedUniversities = settings['home.show_featured_universities'] !== 'false';
+  const showPopularCourses = settings['home.show_popular_courses'] !== 'false';
+  const showConsultancyServices = settings['home.show_consultancy_services'] !== 'false';
+  const showSuccessStories = settings['home.show_success_stories'] !== 'false';
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -147,88 +189,357 @@ export function HomePage() {
           sameAs: [settings['social.instagram_url'] || 'https://instagram.com/bloomiqglobal']
         }}
       />
-      <HeroSection
-        badgeText="International Education Consultancy · India"
-        title={heroBanner?.title || 'Your global degree, planned with clarity and care.'}
-        subtitle={
-          heroBanner?.subtitle ||
-          'BloomIQ Global guides students across India through country discovery, university shortlisting, applications, scholarships, and visa readiness.'
-        }
-        primaryAction={{
-          label: heroBanner?.cta_label || 'Explore Destinations',
-          onClick: () => navigate(heroBanner?.cta_url || '/countries')
-        }}
-        secondaryAction={{
-          label: 'Book Free Consultation',
-          onClick: () => navigate('/book-consultation')
-        }}
-        aside={
-          <Card tone="lavender" className="space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-purple-accent">
-                Study Abroad Search
-              </span>
-              <Badge tone="mint">Live Catalogue</Badge>
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#FAF8FF] via-white to-[#F2ECFF]">
+        {/* Subtle Dotted World Map Background */}
+        <motion.img
+          src="/hero-world-map.jpg"
+          alt=""
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 0.7, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute -right-8 -top-2 h-[320px] w-[580px] sm:h-[380px] sm:w-[760px] object-contain mix-blend-multiply"
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1320px] px-4 pt-3 pb-10 sm:px-8 sm:pt-4 sm:pb-12">
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
+            {/* Left Copy & CTAs (Kinetic Typography) */}
+            <div className="lg:col-span-5 space-y-3.5 sm:space-y-4">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+              >
+                <Badge tone="lavender">International Education Consultancy · India</Badge>
+              </motion.div>
+
+              <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-navy sm:text-4xl lg:text-[41px]">
+                {heroBanner?.title ? (
+                  heroBanner.title
+                ) : (
+                  <>
+                    <motion.span
+                      className="inline-block"
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      Your global degree, planned with{' '}
+                    </motion.span>{' '}
+                    <motion.span
+                      className="relative inline-block text-[#7C3AED]"
+                      initial={{ opacity: 0, scale: 0.9, y: 14 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      transition={{
+                        type: 'spring',
+                        stiffness: 300,
+                        damping: 22,
+                        delay: 0.14
+                      }}
+                    >
+                      clarity and care.
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 220 14"
+                        fill="none"
+                        className="absolute -bottom-2 left-0 w-full h-3 text-[#7C3AED]"
+                      >
+                        <motion.path
+                          d="M3 10C58 2 142 2 217 8"
+                          stroke="currentColor"
+                          strokeWidth="3.2"
+                          strokeLinecap="round"
+                          initial={{ pathLength: 0, opacity: 0 }}
+                          animate={{ pathLength: 1, opacity: 1 }}
+                          transition={{ duration: 0.65, delay: 0.3, ease: 'easeOut' }}
+                        />
+                      </svg>
+                    </motion.span>
+                  </>
+                )}
+              </h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.48, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="max-w-lg text-sm sm:text-[15px] leading-relaxed text-navy-muted"
+              >
+                {heroBanner?.subtitle ||
+                  'BloomIQ Global guides students across India through country discovery, university shortlisting, applications, scholarships, and visa readiness.'}
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-wrap items-center gap-2.5 pt-0.5"
+              >
+                <Button
+                  variant="primary"
+                  size="lg"
+                  type="button"
+                  onClick={() => navigate(heroBanner?.cta_url || '/countries')}
+                  className="gap-2 shadow-[0_10px_24px_-6px_rgba(124,58,237,0.45)] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <span>{heroBanner?.cta_label || 'Explore Destinations'}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  type="button"
+                  onClick={() => navigate('/book-consultation')}
+                  className="gap-2 bg-white border-navy/15 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <Calendar className="h-4 w-4 text-[#7C3AED]" />
+                  <span>Book Free Consultation</span>
+                </Button>
+              </motion.div>
             </div>
-            <form onSubmit={handleSearch} className="space-y-3">
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSearchTarget('courses')}
-                  className={`flex-1 rounded-xl py-2 text-xs font-semibold cursor-pointer ${
-                    searchTarget === 'courses'
-                      ? 'bg-purple-accent text-white'
-                      : 'bg-white text-navy-muted border border-navy/10'
-                  }`}
-                >
-                  Courses
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSearchTarget('universities')}
-                  className={`flex-1 rounded-xl py-2 text-xs font-semibold cursor-pointer ${
-                    searchTarget === 'universities'
-                      ? 'bg-purple-accent text-white'
-                      : 'bg-white text-navy-muted border border-navy/10'
-                  }`}
-                >
-                  Universities
-                </button>
-              </div>
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-navy-muted" />
-                <Input
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={`Search ${searchTarget}...`}
-                  className="pl-10"
-                  aria-label="Search study abroad catalogue"
+
+            {/* Right Visual Collage + Floating Search & Trust Cards */}
+            <div className="lg:col-span-7 relative pt-1 sm:pt-2">
+              {/* Top-Right Realistic Airplane (PNG) + Dashed Flight Arc + MapPin */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:block absolute right-0 top-0 left-24 h-20 z-20"
+              >
+                <svg viewBox="0 0 360 80" fill="none" className="w-full h-full overflow-visible">
+                  <path
+                    d="M35 64 Q 135 28, 342 14"
+                    stroke="#8B5CF6"
+                    strokeOpacity="0.45"
+                    strokeWidth="1.8"
+                    strokeDasharray="4 4"
+                  />
+                </svg>
+                <motion.img
+                  src="/hero-airplane.png"
+                  alt=""
+                  animate={{
+                    x: [-14, 12, -14],
+                    y: [5, -6, 5],
+                    rotate: [-2, 1.5, -2]
+                  }}
+                  transition={{
+                    duration: 4.6,
+                    repeat: Infinity,
+                    ease: 'easeInOut'
+                  }}
+                  className="absolute right-14 -top-1 w-36 md:w-40 object-contain drop-shadow-[0_10px_18px_rgba(22,32,68,0.16)]"
                 />
+                <motion.div
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: 'spring', stiffness: 380, damping: 20, delay: 0.35 }}
+                  className="absolute right-1 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-[#7C3AED]/12 text-[#7C3AED]"
+                >
+                  <span className="absolute inset-0 rounded-full bg-[#7C3AED]/20 animate-ping" />
+                  <MapPin className="relative h-5 w-5 fill-[#7C3AED]/20" />
+                </motion.div>
               </div>
-              <Button type="submit" variant="primary" className="w-full">
-                Search Catalogue
-              </Button>
-            </form>
-          </Card>
-        }
-      />
+
+              {/* Student Portrait + University Campus Row (Liquid Transitions & Pop-in) */}
+              <div className="relative flex items-end justify-center lg:justify-start pt-3 sm:pt-6">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9, y: 18 }}
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                    y: 0,
+                    borderTopLeftRadius: ['115px', '126px', '115px'],
+                    borderTopRightRadius: ['115px', '104px', '115px']
+                  }}
+                  transition={{
+                    opacity: { duration: 0.5, delay: 0.1 },
+                    scale: { type: 'spring', stiffness: 260, damping: 22, delay: 0.1 },
+                    y: { type: 'spring', stiffness: 260, damping: 22, delay: 0.1 },
+                    borderTopLeftRadius: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
+                    borderTopRightRadius: { duration: 6, repeat: Infinity, ease: 'easeInOut' }
+                  }}
+                  className="relative z-10 w-[195px] sm:w-[230px] shrink-0 overflow-hidden rounded-t-[115px] rounded-b-[24px] bg-gradient-to-b from-[#DDD0FF] via-[#E9DFFE] to-[#F3EEFF]"
+                >
+                  <img
+                    src="/hero-student-portrait.jpg"
+                    alt="Smiling Indian student preparing for international university studies"
+                    className="aspect-[3/4] w-full object-cover object-top mix-blend-multiply"
+                  />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9, x: 18 }}
+                  animate={{ opacity: 1, scale: 1, x: 0, y: [0, -4, 0] }}
+                  transition={{
+                    opacity: { duration: 0.5, delay: 0.18 },
+                    scale: { type: 'spring', stiffness: 260, damping: 22, delay: 0.18 },
+                    x: { type: 'spring', stiffness: 260, damping: 22, delay: 0.18 },
+                    y: { duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }
+                  }}
+                  style={{ borderRadius: '88px 42px 76px 28px / 64px 52px 72px 28px' }}
+                  className="hidden sm:block relative z-10 -ml-10 mb-20 w-[245px] md:w-[295px] overflow-hidden border-[5px] border-white bg-white shadow-[0_22px_46px_-14px_rgba(22,32,68,0.24)]"
+                >
+                  <img
+                    src="/hero-university-campus.jpg"
+                    alt="Prestigious international university campus courtyard"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                </motion.div>
+              </div>
+
+              {/* Floating Search Card + Tilted Passport + Trust Bar */}
+              <div className="relative z-20 -mt-14 sm:-mt-20 sm:ml-20 lg:ml-24">
+                {/* Tilted Passport Accent (Pop-in) */}
+                <motion.div
+                  aria-hidden="true"
+                  initial={{ opacity: 0, scale: 0.65, rotate: -24, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, rotate: -12, y: 0 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.4 }}
+                  className="pointer-events-none hidden sm:block absolute -left-20 -bottom-2 drop-shadow-[0_12px_20px_rgba(22,32,68,0.26)]"
+                >
+                  <svg width="64" height="82" viewBox="0 0 64 82" fill="none">
+                    <g transform="translate(18 2) rotate(12)">
+                      <rect x="0" y="0" width="32" height="44" rx="4" fill="#EDE9FE" stroke="#C4B5FD" />
+                      <rect x="5" y="6" width="20" height="4" rx="2" fill="#8B5CF6" fillOpacity="0.6" />
+                      <line x1="3" y1="22" x2="29" y2="22" stroke="#C4B5FD" strokeDasharray="2 2" />
+                    </g>
+                    <g transform="translate(6 14)">
+                      <rect x="0" y="0" width="46" height="62" rx="6" fill="#1B2854" />
+                      <rect x="3" y="3" width="40" height="56" rx="4" stroke="#E5C158" strokeOpacity="0.3" />
+                      <text
+                        x="23"
+                        y="17"
+                        textAnchor="middle"
+                        fill="#F3D37A"
+                        fontSize="6.5"
+                        fontWeight="700"
+                        letterSpacing="0.8"
+                        fontFamily="sans-serif"
+                      >
+                        PASSPORT
+                      </text>
+                      <circle cx="23" cy="34" r="9.5" stroke="#F3D37A" strokeWidth="1.2" />
+                      <ellipse cx="23" cy="34" rx="4.5" ry="9.5" stroke="#F3D37A" strokeWidth="1" />
+                      <line x1="13.5" y1="34" x2="32.5" y2="34" stroke="#F3D37A" strokeWidth="1" />
+                      <rect x="17" y="49" width="12" height="2.5" rx="1.2" fill="#F3D37A" fillOpacity="0.85" />
+                    </g>
+                  </svg>
+                </motion.div>
+
+                {/* Study Abroad Search Floating Card (Pop-in + Liquid Tab Pill) */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 24, delay: 0.28 }}
+                  className="rounded-2xl border border-[#E6DFFF] bg-white/98 p-3 shadow-[0_18px_42px_-12px_rgba(22,32,68,0.18)]"
+                >
+                  <form onSubmit={handleSearch} className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#6D28D9]">
+                        Study Abroad Search
+                      </span>
+                      <div className="flex gap-1.5">
+                        {['courses', 'universities'].map((target) => {
+                          const active = searchTarget === target;
+                          return (
+                            <button
+                              key={target}
+                              type="button"
+                              onClick={() => setSearchTarget(target)}
+                              className={`relative rounded-xl px-3.5 py-1 text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                                active
+                                  ? 'text-white'
+                                  : 'bg-[#FAF8FF] text-navy-muted border border-navy/10 hover:text-navy'
+                              }`}
+                            >
+                              {active && (
+                                <motion.span
+                                  layoutId="hero-search-pill"
+                                  transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                                  className="absolute inset-0 rounded-xl bg-[#7C3AED] shadow-xs"
+                                />
+                              )}
+                              <span className="relative z-10">{target}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <div className="relative flex-1">
+                        <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-navy-muted" />
+                        <Input
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          placeholder={`Search ${searchTarget}...`}
+                          className="pl-10 bg-white"
+                          aria-label="Search study abroad catalogue"
+                        />
+                      </div>
+                      <Button type="submit" variant="primary" className="sm:shrink-0">
+                        Search Catalogue
+                      </Button>
+                    </div>
+                  </form>
+                </motion.div>
+
+                {/* Trust Bar Floating Card (Pop-in) */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 24, delay: 0.36 }}
+                  className="mt-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-navy/10 rounded-2xl border border-[#E6DFFF] bg-white/98 px-3 py-2 shadow-[0_12px_28px_-10px_rgba(22,32,68,0.14)]"
+                >
+                  <div className="flex items-center gap-2 px-2 py-1">
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-[#7C3AED]" />
+                    <span className="text-[11px] font-semibold text-navy leading-tight">
+                      Verified Official Data
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 px-2 py-1">
+                    <Users className="h-4 w-4 shrink-0 text-[#7C3AED]" />
+                    <span className="text-[11px] font-semibold text-navy leading-tight">
+                      Dedicated India Counsellors
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 px-2 py-1">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#7C3AED]" />
+                    <span className="text-[11px] font-semibold text-navy leading-tight">
+                      Live Application Tracking
+                    </span>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Flowing Lavender Wave (Liquid Drift) */}
+        <motion.svg
+          aria-hidden="true"
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          animate={{ y: [0, 3, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute bottom-0 left-0 h-9 sm:h-12 w-full text-[#EDE5FF]"
+        >
+          <path
+            d="M0,42 C240,80 480,10 720,42 C960,74 1200,18 1440,46 L1440,80 L0,80 Z"
+            fill="currentColor"
+          />
+        </motion.svg>
+      </section>
 
       {/* Popular Destinations */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy">Popular Destinations</h2>
-            <p className="mt-1 text-sm text-navy-muted">
-              Featured countries configured in the BloomIQ Global catalogue.
-            </p>
-          </div>
-          <Link
-            to="/countries"
-            className="text-sm font-semibold text-purple-accent hover:underline"
-          >
-            View all countries &rarr;
-          </Link>
-        </div>
+      {showPopularDestinations && (
+      <section className="mx-auto max-w-[1320px] px-4 py-12 sm:px-8">
+        <SectionHeader
+          eyebrow="Study Destinations"
+          title="Popular Destinations"
+          subtitle="Featured countries configured in the BloomIQ Global catalogue."
+          linkTo="/countries"
+          linkLabel="View all countries"
+        />
         {isLoading ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <CardSkeleton />
@@ -252,23 +563,18 @@ export function HomePage() {
           />
         )}
       </section>
+      )}
 
       {/* Featured Universities */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy">Featured Universities</h2>
-            <p className="mt-1 text-sm text-navy-muted">
-              Verified partner and global institutions.
-            </p>
-          </div>
-          <Link
-            to="/universities"
-            className="text-sm font-semibold text-purple-accent hover:underline"
-          >
-            All universities &rarr;
-          </Link>
-        </div>
+      {showFeaturedUniversities && (
+      <section className="mx-auto max-w-[1320px] px-4 py-12 sm:px-8">
+        <SectionHeader
+          eyebrow="Global Partners"
+          title="Featured Universities"
+          subtitle="Verified partner and global institutions."
+          linkTo="/universities"
+          linkLabel="All universities"
+        />
         {isLoading ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <CardSkeleton />
@@ -292,20 +598,18 @@ export function HomePage() {
           />
         )}
       </section>
+      )}
 
       {/* Popular Courses */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy">Popular Courses</h2>
-            <p className="mt-1 text-sm text-navy-muted">
-              Explore undergraduate, postgraduate, and MBA programs.
-            </p>
-          </div>
-          <Link to="/courses" className="text-sm font-semibold text-purple-accent hover:underline">
-            Browse all courses &rarr;
-          </Link>
-        </div>
+      {showPopularCourses && (
+      <section className="mx-auto max-w-[1320px] px-4 py-12 sm:px-8">
+        <SectionHeader
+          eyebrow="Degree Programs"
+          title="Popular Courses"
+          subtitle="Explore undergraduate, postgraduate, and MBA programs."
+          linkTo="/courses"
+          linkLabel="Browse all courses"
+        />
         {isLoading ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <CardSkeleton />
@@ -329,20 +633,18 @@ export function HomePage() {
           />
         )}
       </section>
+      )}
 
       {/* Our Services */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy">Our Consultancy Services</h2>
-            <p className="mt-1 text-sm text-navy-muted">
-              Free discovery calls and structured admissions packages.
-            </p>
-          </div>
-          <Link to="/services" className="text-sm font-semibold text-purple-accent hover:underline">
-            View all services &rarr;
-          </Link>
-        </div>
+      {showConsultancyServices && (
+      <section className="mx-auto max-w-[1320px] px-4 py-12 sm:px-8">
+        <SectionHeader
+          eyebrow="Expert Support"
+          title="Our Consultancy Services"
+          subtitle="Free discovery calls and structured admissions packages."
+          linkTo="/services"
+          linkLabel="View all services"
+        />
         {services.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
@@ -362,16 +664,16 @@ export function HomePage() {
           />
         )}
       </section>
+      )}
 
       {/* How the Process Works */}
       <section className="bg-cream-soft/60 py-14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-8 max-w-2xl">
-            <Badge tone="blue">4-Step Journey</Badge>
-            <h2 className="mt-3 font-display text-2xl font-bold text-navy sm:text-3xl">
-              How the process works
-            </h2>
-          </div>
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+          <SectionHeader
+            eyebrow="4-Step Journey"
+            title="How the process works"
+            subtitle="Structured milestones from profile review to pre-departure."
+          />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((item) => (
               <Card key={item.step} tone="white" className="space-y-2.5">
@@ -387,12 +689,12 @@ export function HomePage() {
       </section>
 
       {/* Why Choose BloomIQ */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="mb-8 max-w-2xl">
-          <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl">
-            Why choose BloomIQ Global
-          </h2>
-        </div>
+      <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-8">
+        <SectionHeader
+          eyebrow="Our Promise"
+          title="Why choose BloomIQ Global"
+          subtitle="Student-first international education counselling across India."
+        />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {WHY_BLOOMIQ.map(({ title, desc, icon: Icon, tone }) => (
             <Card key={title} tone={tone} className="space-y-3">
@@ -407,7 +709,7 @@ export function HomePage() {
       </section>
 
       {/* Scholarships Information */}
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <section className="mx-auto max-w-[1320px] px-4 py-10 sm:px-8">
         <Card tone="mint" className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -451,21 +753,15 @@ export function HomePage() {
       </section>
 
       {/* Student Success Stories */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy">Student Success Stories</h2>
-            <p className="mt-1 text-sm text-navy-muted">
-              Real journeys from students across India.
-            </p>
-          </div>
-          <Link
-            to="/success-stories"
-            className="text-sm font-semibold text-purple-accent hover:underline"
-          >
-            All stories &rarr;
-          </Link>
-        </div>
+      {showSuccessStories && (
+      <section className="mx-auto max-w-[1320px] px-4 py-12 sm:px-8">
+        <SectionHeader
+          eyebrow="Alumni & Admits"
+          title="Student Success Stories"
+          subtitle="Real journeys from students across India."
+          linkTo="/success-stories"
+          linkLabel="All stories"
+        />
         {testimonials.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((t) => (
@@ -479,9 +775,10 @@ export function HomePage() {
           />
         )}
       </section>
+      )}
 
       {/* Free Consultation CTA + Instagram & WhatsApp + Newsletter */}
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 space-y-8">
+      <section className="mx-auto max-w-[1320px] px-4 pt-6 pb-16 sm:px-8 space-y-8">
         <Card
           tone="lavender"
           className="flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center"

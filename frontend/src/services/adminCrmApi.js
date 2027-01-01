@@ -52,5 +52,6 @@ export const adminCrmApi = {
   listBanners: () => api.get('/api/v1/admin/cms/banners').then((r) => r.data.data.banners),
   listPermissions: () => api.get('/api/v1/admin/crm/permissions').then((r) => r.data.data),
   listSettings: () => api.get('/api/v1/admin/crm/settings').then((r) => r.data.data.settings),
+  upsertSetting: (payload) => api.put('/api/v1/admin/crm/settings', payload).then((r) => r.data),
   listAuditLogs: () => api.get('/api/v1/admin/crm/audit-logs').then((r) => r.data.data.logs)
 };
