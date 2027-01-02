@@ -75,25 +75,25 @@ const WHY_BLOOMIQ = [
     title: 'Transparent Guidance',
     desc: 'Verified university & fee data directly from official sources.',
     icon: ShieldCheck,
-    tone: 'lavender'
+    image: '/why-1.png'
   },
   {
     title: 'Personalized Matching',
     desc: 'Course shortlists aligned to your career goals and budget.',
     icon: Compass,
-    tone: 'blue'
+    image: '/why-2.png'
   },
   {
     title: 'End-to-End Portal',
     desc: 'Track every application status, document review, and payment in one place.',
     icon: FileCheck2,
-    tone: 'mint'
+    image: '/why-3.png'
   },
   {
     title: 'India-Wide Support',
     desc: 'Dedicated counsellors supporting students across every Indian city.',
     icon: HeartHandshake,
-    tone: 'peach'
+    image: '/why-4.png'
   }
 ];
 
@@ -790,23 +790,121 @@ export function HomePage() {
       </section>
 
       {/* Why Choose BloomIQ */}
-      <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-8">
-        <SectionHeader
-          eyebrow="Our Promise"
-          title="Why choose BloomIQ Global"
-          subtitle="Student-first international education counselling across India."
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF8FF] via-[#F6F2FF] to-[#EFE9FF] pt-12 pb-18">
+        {/* Top-Right Dotted World Map */}
+        <img
+          src="/hero-world-map.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 top-0 h-56 w-[480px] object-contain opacity-55 mix-blend-multiply"
         />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY_BLOOMIQ.map(({ title, desc, icon: Icon, tone }) => (
-            <Card key={title} tone={tone} className="space-y-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-navy/8 text-purple-accent">
-                <Icon className="h-5 w-5" />
-              </div>
-              <h3 className="font-display text-base font-bold text-navy">{title}</h3>
-              <p className="text-sm text-navy-muted">{desc}</p>
-            </Card>
-          ))}
+
+        {/* Top-Right Airplane + Dashed Flight Arc + Map Pins */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute right-8 top-4 w-[440px] h-24 z-10"
+        >
+          <svg viewBox="0 0 440 90" fill="none" className="w-full h-full overflow-visible">
+            <path
+              d="M30 62 Q 185 18, 418 52"
+              stroke="#8B5CF6"
+              strokeOpacity="0.45"
+              strokeWidth="1.8"
+              strokeDasharray="4 4"
+            />
+          </svg>
+          <motion.img
+            src="/hero-airplane.png"
+            alt=""
+            animate={{ x: [-8, 10, -8], y: [3, -4, 3] }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute left-6 -top-1 w-32 object-contain drop-shadow-[0_8px_14px_rgba(22,32,68,0.16)]"
+          />
+          <MapPin className="absolute right-44 top-10 h-5 w-5 text-[#7C3AED] fill-[#7C3AED]/20" />
+          <MapPin className="absolute right-28 top-3 h-5 w-5 text-[#7C3AED] fill-[#7C3AED]/20" />
+          <MapPin className="absolute right-12 top-6 h-4 w-4 text-[#7C3AED] fill-[#7C3AED]/20" />
+          <MapPin className="absolute right-2 top-11 h-4 w-4 text-[#7C3AED] fill-[#7C3AED]/20" />
         </div>
+
+        <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
+          <div className="mb-8 max-w-2xl">
+            <span className="inline-flex items-center rounded-full border border-[#DDD6FE] bg-[#EDE5FF] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#6D28D9]">
+              OUR PROMISE
+            </span>
+            <h2 className="mt-2.5 font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
+              Why choose{' '}
+              <span className="relative inline-block text-[#7C3AED]">
+                BloomIQ Global
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 220 12"
+                  fill="none"
+                  className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#7C3AED]"
+                >
+                  <path
+                    d="M3 9C60 2 156 2 217 7"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </h2>
+            <p className="mt-2 text-sm text-navy-muted">
+              Student-first international education counselling across India.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY_BLOOMIQ.map(({ title, desc, icon: Icon, image }) => (
+              <div
+                key={title}
+                className="group relative flex min-h-[250px] flex-col overflow-hidden rounded-3xl border border-[#E5DCFF] bg-white p-5 shadow-[0_14px_34px_-14px_rgba(22,32,68,0.14)] transition-transform duration-200 hover:-translate-y-1"
+              >
+                {/* Header */}
+                <div className="relative z-10 flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F1EBFF] border border-[#E1D5FF] text-[#7C3AED]">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="font-display text-[17px] font-extrabold leading-tight text-navy">
+                    {title}
+                  </h3>
+                </div>
+
+                {/* Purple short accent dash */}
+                <span
+                  aria-hidden="true"
+                  className="relative z-10 my-3 h-[2.5px] w-7 rounded-full bg-[#7C3AED]"
+                />
+
+                {/* Description */}
+                <p className="relative z-10 max-w-[165px] text-[13px] leading-relaxed text-navy-muted">
+                  {desc}
+                </p>
+
+                {/* Realistic 3D Corner Illustration */}
+                <img
+                  src={image}
+                  alt={title}
+                  loading="lazy"
+                  className="pointer-events-none absolute -bottom-1 -right-1 h-40 w-44 object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute bottom-0 left-0 h-10 sm:h-14 w-full text-warm-white"
+        >
+          <path
+            d="M0,36 C320,70 640,6 960,38 C1180,58 1340,26 1440,34 L1440,70 L0,70 Z"
+            fill="currentColor"
+          />
+        </svg>
       </section>
 
       {/* Scholarships Information */}

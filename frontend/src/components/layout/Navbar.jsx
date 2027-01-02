@@ -1,17 +1,16 @@
 import { Fragment } from 'react';
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { BookOpen, FileText, Home, Landmark, Layers, MapPin, Plane, Tag } from 'lucide-react';
+import { BookOpen, Home, Info, Landmark, Layers, MapPin, Plane } from 'lucide-react';
 
 export const PUBLIC_NAV_LINKS = [
   { label: 'Home', to: '/', icon: Home, end: true },
+  { label: 'About Us', to: '/about', icon: Info },
+  { label: 'Services', to: '/services', icon: Layers },
   { label: 'Study Abroad', to: '/study-abroad', icon: Plane },
   { label: 'Countries', to: '/countries', icon: MapPin },
   { label: 'Universities', to: '/universities', icon: Landmark },
-  { label: 'Courses', to: '/courses', icon: BookOpen },
-  { label: 'Services', to: '/services', icon: Layers },
-  { label: 'Pricing', to: '/pricing', icon: Tag },
-  { label: 'Blog', to: '/blog', icon: FileText }
+  { label: 'Courses', to: '/courses', icon: BookOpen }
 ];
 
 export function Navbar() {
