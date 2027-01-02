@@ -11,19 +11,23 @@ import {
   Award,
   Calendar,
   CheckCircle2,
+  ChevronsRight,
   Compass,
   FileCheck2,
+  FileText,
   GraduationCap,
   HeartHandshake,
   Instagram,
   MapPin,
   MessageCircle,
+  Plane,
   PlaneTakeoff,
   ShieldCheck,
   Sparkles,
   Users
 } from 'lucide-react';
 import { HeroSection } from '../components/common/HeroSection';
+import { ProcessStepIllustration } from '../components/common/ProcessStepIllustration';
 import { SeoHead } from '../components/common/SeoHead';
 import { CountryCard } from '../components/cards/CountryCard';
 import { UniversityCard } from '../components/cards/UniversityCard';
@@ -43,22 +47,26 @@ const PROCESS_STEPS = [
   {
     step: '01',
     title: 'Discovery & Profile Review',
-    desc: 'Share your academic background, test scores, and budget with our counsellors.'
+    desc: 'Share your academic background, test scores, and budget with our counsellors.',
+    icon: Users
   },
   {
     step: '02',
     title: 'Shortlisting & Strategy',
-    desc: 'Receive a curated shortlist of countries, universities, and intakes.'
+    desc: 'Receive a curated shortlist of countries, universities, and intakes.',
+    icon: GraduationCap
   },
   {
     step: '03',
     title: 'Applications & Documents',
-    desc: 'Submit polished SOPs, LORs, and verified transcripts through your portal.'
+    desc: 'Submit polished SOPs, LORs, and verified transcripts through your portal.',
+    icon: FileText
   },
   {
     step: '04',
     title: 'Offers, Visa & Departure',
-    desc: 'Navigate offer letters, scholarships, student visas, and pre-departure prep.'
+    desc: 'Navigate offer letters, scholarships, student visas, and pre-departure prep.',
+    icon: Plane
   }
 ];
 
@@ -667,25 +675,118 @@ export function HomePage() {
       )}
 
       {/* How the Process Works */}
-      <section className="bg-cream-soft/60 py-14">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-          <SectionHeader
-            eyebrow="4-Step Journey"
-            title="How the process works"
-            subtitle="Structured milestones from profile review to pre-departure."
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF8FF] via-[#F6F1FF] to-[#EFE8FF] pt-12 pb-18">
+        <img
+          src="/hero-world-map.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 top-0 h-60 w-[520px] object-contain opacity-55 mix-blend-multiply"
+        />
+
+        {/* Top-Right Airplane + Dashed Flight Arc */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute right-10 top-4 w-[420px] h-24 z-10"
+        >
+          <svg viewBox="0 0 420 90" fill="none" className="w-full h-full overflow-visible">
+            <path
+              d="M35 70 Q 170 28, 395 44"
+              stroke="#8B5CF6"
+              strokeOpacity="0.45"
+              strokeWidth="1.8"
+              strokeDasharray="4 4"
+            />
+          </svg>
+          <motion.img
+            src="/hero-airplane.png"
+            alt=""
+            animate={{ x: [-10, 10, -10], y: [3, -4, 3] }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute left-6 -top-1 w-32 object-contain drop-shadow-[0_8px_14px_rgba(22,32,68,0.16)]"
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((item) => (
-              <Card key={item.step} tone="white" className="space-y-2.5">
-                <span className="inline-block rounded-lg bg-lavender-soft px-2.5 py-1 font-display text-xs font-bold text-purple-accent">
-                  Step {item.step}
-                </span>
-                <h3 className="font-display text-base font-bold text-navy">{item.title}</h3>
-                <p className="text-sm text-navy-muted">{item.desc}</p>
-              </Card>
-            ))}
+          <MapPin className="absolute right-14 top-5 h-5 w-5 text-[#7C3AED] fill-[#7C3AED]/20" />
+          <MapPin className="absolute right-2 top-9 h-4 w-4 text-[#7C3AED] fill-[#7C3AED]/20" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
+          <div className="mb-8 max-w-2xl">
+            <span className="inline-flex items-center rounded-full border border-[#DDD6FE] bg-[#EDE5FF] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#6D28D9]">
+              4-STEP JOURNEY
+            </span>
+            <h2 className="mt-2.5 font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
+              How the{' '}
+              <span className="relative inline-block text-[#7C3AED]">
+                process
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 140 12"
+                  fill="none"
+                  className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#7C3AED]"
+                >
+                  <path
+                    d="M3 9C40 2 98 2 137 7"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>{' '}
+              works
+            </h2>
+            <p className="mt-2 text-sm text-navy-muted">
+              Structured milestones from profile review to pre-departure.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] lg:items-end">
+            {PROCESS_STEPS.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.step} className="contents">
+                  <div className="flex flex-col items-center">
+                    <ProcessStepIllustration step={item.step} />
+                    <div className="relative z-10 mt-3 w-full rounded-2xl border border-[#E5DCFF] bg-white p-5 pt-6 shadow-[0_14px_34px_-12px_rgba(22,32,68,0.12)]">
+                      <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] px-4 py-1 font-display text-xs font-bold text-white shadow-sm whitespace-nowrap">
+                        Step {item.step}
+                      </span>
+                      <div className="flex items-center gap-3 pb-2.5 border-b border-navy/8">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3EEFF] border border-[#E4D9FF] text-[#7C3AED]">
+                          <Icon className="h-4.5 w-4.5" />
+                        </span>
+                        <h3 className="font-display text-[15px] font-bold leading-snug text-navy">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-navy-muted">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                  {idx < PROCESS_STEPS.length - 1 && (
+                    <div
+                      aria-hidden="true"
+                      className="hidden lg:flex items-center justify-center pb-20 text-[#7C3AED]"
+                    >
+                      <ChevronsRight className="h-6 w-6" />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
+
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute bottom-0 left-0 h-10 sm:h-14 w-full text-warm-white"
+        >
+          <path
+            d="M0,36 C320,70 640,6 960,38 C1180,58 1340,26 1440,34 L1440,70 L0,70 Z"
+            fill="currentColor"
+          />
+        </svg>
       </section>
 
       {/* Why Choose BloomIQ */}

@@ -31,7 +31,9 @@ describe('BloomIQ Global Public Website Baseline', () => {
       expect(screen.getByText(/Popular Destinations/i)).toBeInTheDocument();
       expect(screen.getByText(/Featured Universities/i)).toBeInTheDocument();
       expect(screen.getByText(/Popular Courses/i)).toBeInTheDocument();
-      expect(screen.getByText(/How the process works/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { level: 2, name: /How the process works/i })
+      ).toBeInTheDocument();
       expect(screen.getByText(/Student Success Stories/i)).toBeInTheDocument();
     });
   });
