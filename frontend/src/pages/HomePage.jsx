@@ -75,25 +75,25 @@ const WHY_BLOOMIQ = [
     title: 'Transparent Guidance',
     desc: 'Verified university & fee data directly from official sources.',
     icon: ShieldCheck,
-    image: '/why-1.png'
+    image: '/why-1.png?v=2'
   },
   {
     title: 'Personalized Matching',
     desc: 'Course shortlists aligned to your career goals and budget.',
     icon: Compass,
-    image: '/why-2.png'
+    image: '/why-2.png?v=2'
   },
   {
     title: 'End-to-End Portal',
     desc: 'Track every application status, document review, and payment in one place.',
     icon: FileCheck2,
-    image: '/why-3.png'
+    image: '/why-3.png?v=2'
   },
   {
     title: 'India-Wide Support',
     desc: 'Dedicated counsellors supporting students across every Indian city.',
     icon: HeartHandshake,
-    image: '/why-4.png'
+    image: '/why-4.png?v=2'
   }
 ];
 
@@ -878,16 +878,22 @@ export function HomePage() {
                 />
 
                 {/* Description */}
-                <p className="relative z-10 max-w-[165px] text-[13px] leading-relaxed text-navy-muted">
+                <p className="relative z-10 max-w-[155px] text-[13px] leading-relaxed text-navy-muted">
                   {desc}
                 </p>
+
+                {/* Soft Lavender Decorative Corner Arc */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-10 -right-10 h-44 w-44 rounded-full bg-[#EFE8FF]/65"
+                />
 
                 {/* Realistic 3D Corner Illustration */}
                 <img
                   src={image}
                   alt={title}
                   loading="lazy"
-                  className="pointer-events-none absolute -bottom-1 -right-1 h-40 w-44 object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105"
+                  className="pointer-events-none relative z-[5] self-end -mr-2 -mb-3 mt-auto h-36 w-40 object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
             ))}
